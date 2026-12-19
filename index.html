@@ -1,62 +1,41 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#090b12">
-  <meta name="description" content="Fast, direct Android APK downloads.">
-  <title>Addy Downloads</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://api.github.com">
-  <link rel="preconnect" href="https://github.com">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f6fa"><meta name="description" content="A clean, direct place to download the latest Android app release.">
+<title>Addy Downloads</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://api.github.com"><link rel="preconnect" href="https://github.com"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <main class="shell">
-    <header class="topbar">
-      <a class="brand" href="./"><span class="brand-mark">A</span><span>ADDY<span class="brand-muted"> DOWNLOADS</span></span></a>
-      <span class="live"><i></i> DIRECT RELEASE</span>
-    </header>
-
-    <section class="hero">
-      <div class="hero-kicker"><span></span> ANDROID APP CENTER</div>
-      <h1>Your next app.<br><em>One quick download.</em></h1>
-      <p class="intro">Official app files, delivered directly from GitHub Releases.</p>
-
-      <article class="app-card" aria-live="polite">
-        <div class="app-head">
-          <div class="app-icon-wrap">
-            <img id="appIcon" class="app-icon" alt="Application icon" hidden>
-            <div id="iconFallback" class="icon-fallback">A</div>
-          </div>
-          <div class="app-details">
-            <span class="section-label">AVAILABLE APPLICATION</span>
-            <h2 id="appName">Loading app…</h2>
-            <p id="releaseName">Checking latest release</p>
-          </div>
-          <span class="ready-pill" id="readyPill"><i></i> CHECKING</span>
-        </div>
-
-        <div class="separator"></div>
-        <div class="asset-row">
-          <div class="file-icon"><span>APK</span></div>
-          <div class="asset-info"><strong id="fileName">Finding APK file…</strong><span id="fileMeta">Connecting to GitHub</span></div>
-          <span class="file-size" id="fileSize">—</span>
-        </div>
-        <a class="download-button disabled" id="downloadButton" href="#" aria-disabled="true">
-          <span class="download-arrow">↓</span><span>Download APK</span>
-        </a>
-        <p class="status" id="statusText" role="status">Loading the latest published release…</p>
-      </article>
-
-      <div class="trust-row"><span>⚡ Direct file delivery</span><span>◈ No account required</span><span>✓ Release details shown</span></div>
-      <p class="safety">Install only apps you trust. Android may ask you to confirm installation from your browser.</p>
-    </section>
-
-    <footer><span>ADDY DOWNLOADS <b>•</b> Powered by GitHub Releases</span><a id="releaseLink" href="#" target="_blank" rel="noopener noreferrer">Release details ↗</a></footer>
-  </main>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+<div class="page-glow"></div>
+<div class="site">
+<header class="nav">
+<a class="brand" href="./"><img src="brand-mark.svg" alt="Addy Downloads logo"><span>addy<span>downloads</span></span></a>
+<div class="nav-right"><span class="secure-dot"></span><span>OFFICIAL DOWNLOAD PAGE</span></div>
+</header>
+<main>
+<section class="intro">
+<div class="eyebrow"><span>THE APP HUB</span><i></i><span>ANDROID</span></div>
+<h1>Good apps.<br><span>One simple download.</span></h1>
+<p>Get the latest app release safely and directly.</p>
+</section>
+<section class="download-panel" aria-live="polite">
+<div class="panel-top"><span class="panel-label">NOW AVAILABLE</span><span class="live-pill"><i></i><span id="readyPill">CHECKING</span></span></div>
+<div class="app-identity">
+<div class="app-icon-box"><img id="appIcon" alt="App icon" hidden><div id="iconFallback" class="icon-fallback">A</div></div>
+<div class="app-copy"><h2 id="appName">Loading application…</h2><p id="releaseName">Looking for the latest version</p></div>
+</div>
+<div class="file-card">
+<div class="apk-mark">APK</div>
+<div class="file-copy"><strong id="fileName">Checking APK file…</strong><span id="fileMeta">Connecting to GitHub Releases</span></div>
+<strong class="file-size" id="fileSize">—</strong>
+</div>
+<a id="downloadButton" class="download-button disabled" href="#" aria-disabled="true"><span>Download APK</span><span class="download-icon">↓</span></a>
+<p class="status" id="statusText" role="status">Preparing your download…</p>
+<div class="panel-foot"><span><b>↯</b> Direct file link</span><span><b>✓</b> No sign-up needed</span><a id="releaseLink" href="#" target="_blank" rel="noopener noreferrer">Release info ↗</a></div>
+</section>
+<section class="note"><span class="note-icon">i</span><p><strong>Before installing</strong><br>Only install APK files from sources you trust. Android may ask you to confirm the install source.</p></section>
+</main>
+<footer><span>© ADDY DOWNLOADS</span><span>Built for Android <b>·</b> Powered by GitHub</span></footer>
+</div>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
