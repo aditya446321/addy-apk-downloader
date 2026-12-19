@@ -1,64 +1,42 @@
-# APK Downloader
+# Addy Downloads
 
-A minimal, mobile-friendly, single-APK download page. It reads the latest **public GitHub Release** and displays the first `.apk` asset attached to it.
+A mobile-first APK download page. It reads the latest published release from a public GitHub repository and links directly to the APK asset.
 
-## 1. Upload your APK to GitHub Releases
+## Upload a new app / version
 
-1. Open your public GitHub repository.
-2. Open **Releases** (or visit `https://github.com/USERNAME/REPOSITORY/releases`).
-3. Choose **Draft a new release**.
-4. Enter a tag such as `v1.0.0`.
-5. Attach your APK file (for example `MyApp.apk`).
-6. Publish the release.
+For every app release, create a GitHub Release and attach:
 
-Important: upload the APK as a **Release asset**, not just as a file in the repository source-code page. The downloader uses the latest published release.
+1. Your APK file (for example, `PhotoEditor-v1.2.apk`).
+2. The app's icon image, named exactly `app-icon.png` (PNG, JPG, or WebP accepted).
 
-## 2. Configure the downloader
+Use the release title as the app's display name and version, for example:
 
-Open `config.js` and replace:
+- Release title: `Photo Editor v1.2.0`
+- APK asset: `PhotoEditor-v1.2.apk`
+- Icon asset: `app-icon.png`
+
+The page reads the release title, shows the APK filename and file size, and displays the attached icon. If no icon is attached, a fallback letter icon is shown.
+
+**Important:** the site reads the latest release in this repository. If you upload a completely different app, publish that app as the latest release and attach its matching icon. Only one APK per release is recommended.
+
+## Configure
+
+In `config.js`:
 
 ```js
 window.DOWNLOADER_CONFIG = {
-  githubOwner: "YOUR_GITHUB_USERNAME",
-  repository: "YOUR_REPOSITORY_NAME",
-  appName: "My Android App"
+  githubOwner: "aditya446321",
+  repository: "addy-apk-downloader",
+  appName: "Addy Downloads"
 };
 ```
 
-For example, if your repository URL is `https://github.com/addychauhan/my-apk`, use:
+Keep the repository public. Never put passwords or access tokens in frontend files.
 
-```js
-githubOwner: "addychauhan",
-repository: "my-apk",
-```
+## Speed and delivery
 
-Keep the repository public. Do not put GitHub passwords, personal access tokens, or other secrets in `config.js`.
+The download button links directly to GitHub's release asset URL. The website does not download the APK into JavaScript and re-upload it through another server, avoiding an unnecessary proxy hop. Actual transfer speed still depends on the recipient's internet connection, GitHub/CDN routing, and the APK size; a website cannot guarantee a fixed or unlimited speed.
 
-## 3. Publish the website
+## Hosting
 
-### Option A — GitHub Pages (free)
-
-1. Put `index.html`, `style.css`, `config.js`, and `app.js` in the repository root (or a separate public website repository).
-2. In GitHub, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch `main` and folder `/ (root)`, then save.
-5. Open the Pages URL GitHub displays.
-
-### Option B — Vercel
-
-1. Import the public repository into Vercel.
-2. Use the default static deployment settings; no build command is required.
-3. Deploy and open the generated website URL.
-
-## 4. Updating the APK
-
-Publish a new GitHub Release with a newer version tag and attach the new APK. The page automatically reads the latest release next time it is opened.
-
-## Notes
-
-- This is a static website; no server or database is needed.
-- The page uses GitHub's public Releases API. GitHub's unauthenticated API has rate limits.
-- If multiple APKs are attached to the latest release, the page downloads the first APK returned by GitHub. Keep exactly one APK asset in each release for predictable single-file behavior.
-- Direct download behavior can vary by browser. Some browsers may open a confirmation or download prompt.
-- Android may require the recipient to review the system's install-from-this-source setting before installing an APK. The page does not bypass Android security.
-- Share the APK only if you have permission to distribute it. Test the APK and verify its SHA-256 checksum before sharing when possible.
+Deploy the static files on GitHub Pages or Vercel. No build step or backend is required.
