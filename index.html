@@ -2,47 +2,59 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101114">
-  <meta name="description" content="Download the latest Android application release.">
-  <title>APK Downloader</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Fast, direct Android APK downloads.">
+  <title>Addy Downloads</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.github.com">
+  <link rel="preconnect" href="https://github.com">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="page">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="APK Downloader home">APK<span>DL</span></a>
-      <span class="status"><i></i> OFFICIAL DOWNLOAD</span>
+      <a class="brand" href="./"><span class="brand-mark">A</span><span>ADDY<span class="brand-muted"> DOWNLOADS</span></span></a>
+      <span class="live"><i></i> DIRECT RELEASE</span>
     </header>
 
     <section class="hero">
-      <div class="app-icon" aria-hidden="true">A</div>
-      <p class="eyebrow">ANDROID APPLICATION</p>
-      <h1 id="appName">Your App</h1>
-      <p class="subtitle" id="releaseName">Fetching the latest release…</p>
+      <div class="hero-kicker"><span></span> ANDROID APP CENTER</div>
+      <h1>Your next app.<br><em>One quick download.</em></h1>
+      <p class="intro">Official app files, delivered directly from GitHub Releases.</p>
 
-      <div class="download-card">
-        <div class="file-row">
-          <div class="file-symbol">APK</div>
-          <div class="file-info">
-            <strong id="fileName">Checking release…</strong>
-            <span id="fileMeta">Please wait</span>
+      <article class="app-card" aria-live="polite">
+        <div class="app-head">
+          <div class="app-icon-wrap">
+            <img id="appIcon" class="app-icon" alt="Application icon" hidden>
+            <div id="iconFallback" class="icon-fallback">A</div>
           </div>
-          <span class="file-check" id="fileCheck">•••</span>
+          <div class="app-details">
+            <span class="section-label">AVAILABLE APPLICATION</span>
+            <h2 id="appName">Loading app…</h2>
+            <p id="releaseName">Checking latest release</p>
+          </div>
+          <span class="ready-pill" id="readyPill"><i></i> CHECKING</span>
+        </div>
+
+        <div class="separator"></div>
+        <div class="asset-row">
+          <div class="file-icon"><span>APK</span></div>
+          <div class="asset-info"><strong id="fileName">Finding APK file…</strong><span id="fileMeta">Connecting to GitHub</span></div>
+          <span class="file-size" id="fileSize">—</span>
         </div>
         <a class="download-button disabled" id="downloadButton" href="#" aria-disabled="true">
-          <span>Download APK</span><b aria-hidden="true">↓</b>
+          <span class="download-arrow">↓</span><span>Download APK</span>
         </a>
-        <p class="hint" id="statusText" role="status">Connecting to GitHub…</p>
-      </div>
+        <p class="status" id="statusText" role="status">Loading the latest published release…</p>
+      </article>
 
-      <p class="security-note">Only install apps from sources you trust. Android may ask you to review installation permissions.</p>
+      <div class="trust-row"><span>⚡ Direct file delivery</span><span>◈ No account required</span><span>✓ Release details shown</span></div>
+      <p class="safety">Install only apps you trust. Android may ask you to confirm installation from your browser.</p>
     </section>
 
-    <footer>
-      <span>Powered by GitHub Releases</span>
-      <a id="releaseLink" href="#" target="_blank" rel="noopener noreferrer">View release ↗</a>
-    </footer>
+    <footer><span>ADDY DOWNLOADS <b>•</b> Powered by GitHub Releases</span><a id="releaseLink" href="#" target="_blank" rel="noopener noreferrer">Release details ↗</a></footer>
   </main>
   <script src="config.js"></script>
   <script src="app.js"></script>
