@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Download the latest Android application release.">
+  <title>APK Downloader</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="APK Downloader home">APK<span>DL</span></a>
+      <span class="status"><i></i> OFFICIAL DOWNLOAD</span>
+    </header>
+
+    <section class="hero">
+      <div class="app-icon" aria-hidden="true">A</div>
+      <p class="eyebrow">ANDROID APPLICATION</p>
+      <h1 id="appName">Your App</h1>
+      <p class="subtitle" id="releaseName">Fetching the latest release…</p>
+
+      <div class="download-card">
+        <div class="file-row">
+          <div class="file-symbol">APK</div>
+          <div class="file-info">
+            <strong id="fileName">Checking release…</strong>
+            <span id="fileMeta">Please wait</span>
+          </div>
+          <span class="file-check" id="fileCheck">•••</span>
+        </div>
+        <a class="download-button disabled" id="downloadButton" href="#" aria-disabled="true">
+          <span>Download APK</span><b aria-hidden="true">↓</b>
+        </a>
+        <p class="hint" id="statusText" role="status">Connecting to GitHub…</p>
+      </div>
+
+      <p class="security-note">Only install apps from sources you trust. Android may ask you to review installation permissions.</p>
+    </section>
+
+    <footer>
+      <span>Powered by GitHub Releases</span>
+      <a id="releaseLink" href="#" target="_blank" rel="noopener noreferrer">View release ↗</a>
+    </footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
